@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Book Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #ffe5ec, #f3f0ff);
+      color: #333;
+    }
+
+    header {
+      background-color: #6c5ce7;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      margin: 0.5rem 0 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .book-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .book {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .book:hover {
+      transform: scale(1.02);
+    }
+
+    .book img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .book h3 {
+      margin: 10px 0 5px;
+      color: #6c5ce7;
+    }
+
+    .book p {
+      margin: 4px 0;
+      font-weight: bold;
+    }
+
+    .stock {
+      font-size: 14px;
+      color: green;
+    }
+
+    .out-of-stock {
+      color: red;
+    }
+
+    .rating {
+      color: #f39c12;
+    }
+
+    button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: none;
+      background-color: #00cec9;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #0984e3;
+    }
+
+    footer {
+      background-color: #6c5ce7;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Online Book Store</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Books</a></li>
+        <li><a href="#">Cart</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2 style="text-align:center; color:#2d3436;">Available Books</h2>
+
+    <div style="text-align: center; margin: 20px;">
+      <input type="text" id="searchBar" placeholder="Search for a book..." 
+             style="padding: 10px; width: 60%; max-width: 400px; border-radius: 6px; border: 1px solid #ccc;" 
+             oninput="filterBooks()" />
+    </div>
+
+    <div class="book-list" id="bookList">
+      <!-- Book Cards Start -->
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3HHq_LIi399sHieqAxFC3NffEYInZtvNvV1UdFC9D9dtQ0QFbE1ISfnpnu4jaJ90GxOc&usqp=CAU" alt="I Don't Love You Anymore"/>
+        <h3>I Don’t Love You Anymore</h3>
+        <p>₹350</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('I Don’t Love You Anymore')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkOi4Y_rQ2x7ua2JlzYrmvoMf_-oUoPfP15A&s" alt="Twisted Love"/>
+        <h3>Twisted Love</h3>
+        <p>₹150</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('Twisted Love')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCY8yaldLMNXv4XDFXNpHYdypYG4MiDVRCrg&s" alt="I Too Had a Love Story"/>
+        <h3>I Too Had a Love Story</h3>
+        <p>₹200</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('I Too Had a Love Story')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSglDij4KqyVVm1fxmZMjlASGvYpxy-Uapgaw&s" alt="You're Trending in My Dreams"/>
+        <h3>You're Trending in My Dreams</h3>
+        <p>₹250</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('You\'re Trending in My Dreams')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVPKYbj2J_-BSgKkd0sUzuLWWBXFNfOBZb7A&s" alt="You Are All I Need"/>
+        <h3>You Are All I Need</h3>
+        <p>₹400</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('You Are All I Need')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlMq0SGTCZRp3yTc1icQUOlJhMVZfTuvHuxA&s" alt="The Art of Being Alone"/>
+        <h3>The Art of Being Alone</h3>
+        <p>₹150</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('The Art of Being Alone')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPsvVdBYEiz156JgzH93CJGAXLy2A2P6DeGg&s" alt="Sahibs Who Loved India"/>
+        <h3>Sahibs Who Loved India</h3>
+        <p>₹200</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('Sahibs Who Loved India')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+      <div class="book">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCckDNW1Kc8lfTG6S_tf3Q6cxAAyNRckhuDA&s" alt="Flying High in the Sky"/>
+        <h3>Flying High in the Sky</h3>
+        <p>₹350</p>
+        <p class="rating">⭐⭐⭐⭐☆</p>
+        <p class="stock">In Stock</p>
+        <button onclick="addToCart('Flying High in the Sky')">Add to Cart</button>
+        <button>View Details</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Book Haven. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function addToCart(bookName) {
+      alert(bookName + " has been added to your cart!");
+    }
+
+    function filterBooks() {
+      const input = document.getElementById('searchBar').value.toLowerCase();
+      const books = document.querySelectorAll('.book');
+
+      books.forEach(book => {
+        const title = book.querySelector('h3').textContent.toLowerCase();
+        if (title.includes(input)) {
+          book.style.display = "block";
+        } else {
+          book.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
